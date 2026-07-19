@@ -6,7 +6,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-[25vh] md:min-h-[60vh] flex items-center overflow-hidden"
+      className="relative min-h-[25vh] md:min-h-[60vh] lg:min-h-[85vh] flex items-center overflow-hidden"
     >
       {/* Full Background Video */}
       <div className="absolute inset-0 z-0">

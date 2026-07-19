@@ -15,10 +15,10 @@ const footerData = {
   cakeLinks: [
     { label: "Birthday Cakes", href: "#" },
     { label: "Anniversary Cakes", href: "#" },
-    { label: "Bento Cakes", href: "#" },
-    { label: "Theme Cakes", href: "#" },
-    { label: "Photo Cakes", href: "#" },
-    { label: "All Cakes", href: "#" },
+    { label: "Wedding Cakes", href: "#" },
+    { label: "Couple Cakes", href: "#" },
+    { label: "Doll Cakes", href: "#" },
+    { label: "Designer Cakes", href: "#" },
   ],
   contact: {
     address: "Bhopal, Madhya Pradesh",

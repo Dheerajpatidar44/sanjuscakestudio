@@ -1,9 +1,5 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/pagination";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
 import SectionHeading from "./SectionHeading";
 import products from "../data/products";
@@ -33,39 +29,23 @@ export default function PopularCakes() {
           </a>
         </div>
 
-        {/* Swiper Carousel */}
-        <Swiper
-          modules={[Pagination]}
-          pagination={{
-            clickable: true,
-            bulletClass: "swiper-pagination-bullet !bg-secondary !opacity-100 !w-2.5 !h-2.5 !mx-1 !rounded-full transition-all duration-300",
-            bulletActiveClass: "!bg-primary !w-6 !rounded-full",
-          }}
-          spaceBetween={20}
-          slidesPerView={1}
-          breakpoints={{
-            480: { slidesPerView: 2 },
-            768: { slidesPerView: 3 },
-            1024: { slidesPerView: 4 },
-            1280: { slidesPerView: 5 },
-          }}
-          className="pb-14"
-        >
+        {/* Cakes Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6 pb-4">
           {products.map((product) => (
-            <SwiperSlide key={product.id}>
-              <motion.div
+            <motion.div
+              key={product.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
-                className="bg-white border border-borderPink rounded-2xl overflow-hidden hover:-translate-y-2 transition-all duration-350 cursor-pointer group flex flex-col h-full"
+                className="bg-white border border-borderPink/50 rounded-2xl overflow-hidden transition-all duration-350 cursor-pointer group flex flex-col h-full shadow-[0_4px_20px_-4px_rgba(232,78,122,0.08)] hover:border-roseGold"
               >
                 {/* Image Flush with Card Edges */}
                 <div className="relative w-full aspect-square overflow-hidden bg-background">
                   <img
                     src={product.image}
                     alt={`${product.name} from Sanju's Cake Studio`}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                   />
                   {/* Wishlist Button */}
                   <button
@@ -73,37 +53,36 @@ export default function PopularCakes() {
                       e.stopPropagation();
                       toggleWishlist(product.id);
                     }}
-                    className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm shadow-md flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-200 z-10"
+                    className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 backdrop-blur-md shadow-sm flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-200 z-10 text-primary"
                     aria-label={`${wishlist[product.id] ? "Remove from" : "Add to"} wishlist: ${product.name}`}
                   >
                     {wishlist[product.id] ? (
-                      <FaHeart className="text-primary text-[13px]" />
+                      <FaHeart className="text-[14px]" />
                     ) : (
-                      <FaRegHeart className="text-primary text-[13px]" />
+                      <FaRegHeart className="text-[14px]" />
                     )}
                   </button>
                 </div>
 
                 {/* Info Section Directly Below Image */}
-                <div className="p-4 flex flex-col justify-between flex-grow">
-                  <div>
-                    <h3 className="font-body text-sm font-semibold text-textDark group-hover:text-primary transition-colors duration-200 line-clamp-1">
-                      {product.name}
-                    </h3>
-                  </div>
-                  <div className="flex items-center justify-between mt-3">
-                    <p className="font-body text-base font-bold text-primary">
-                      ₹{product.price}
-                    </p>
-                    <span className="text-[10px] font-bold text-white bg-primary px-3 py-1 rounded-full uppercase tracking-wider shadow-sm hover:bg-hoverPink transition-colors">
-                      Order
-                    </span>
-                  </div>
+                <div className="px-4 pt-4 pb-3 flex flex-col justify-center flex-grow text-center">
+                  <h3 className="font-body text-base font-bold text-textDark group-hover:text-primary transition-colors duration-300 line-clamp-1 mb-1">
+                    {product.name}
+                  </h3>
+                  <p className="font-body text-lg font-bold text-primary">
+                    ₹{product.price}
+                  </p>
                 </div>
-              </motion.div>
-            </SwiperSlide>
+                
+                {/* Full Width Order Button */}
+                <div className="px-4 pb-4 w-full">
+                  <button className="w-full bg-primary text-white py-2.5 rounded-full font-body text-sm font-semibold shadow-sm hover:bg-hoverPink hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
+                    Order Now
+                  </button>
+                </div>
+            </motion.div>
           ))}
-        </Swiper>
+        </div>
 
         {/* Mobile View All button */}
         <div className="mt-6 text-center md:hidden">
