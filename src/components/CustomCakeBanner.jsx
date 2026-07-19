@@ -36,7 +36,7 @@ export default function CustomCakeBanner() {
               className="hidden md:block w-full h-full object-cover object-right"
             />
             {/* Very subtle white overlay only on mobile view to guarantee dark text readability */}
-            <div className="absolute inset-0 bg-white/70 md:hidden z-10" />
+            <div className="absolute inset-0 bg-white/50 md:hidden z-10" />
           </div>
 
           {/* Content Overlay Grid */}

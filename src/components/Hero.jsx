@@ -8,11 +8,14 @@ export default function Hero() {
       id="home"
       className="relative min-h-[25vh] md:min-h-[60vh] flex items-center overflow-hidden"
     >
-      {/* Full Background Image */}
+      {/* Full Background Video */}
       <div className="absolute inset-0 z-0">
-        <img
-          src="/image.png"
-          alt="Sanju's Cake Studio — beautifully crafted cakes"
+        <video
+          src="/A_locked_off_completely_stati.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
           className="w-full h-full object-cover"
         />
       </div>
@@ -22,9 +25,9 @@ export default function Hero() {
         <div className="max-w-xl">
           {/* Pill Badge */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
             className="flex justify-center md:justify-start items-center gap-3 mb-4 md:mb-6 -mt-3 md:mt-0"
           >
             <span className="text-primary text-sm">❤</span>
@@ -36,9 +39,9 @@ export default function Hero() {
 
           {/* Heading */}
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             className="font-heading text-3xl md:text-5xl lg:text-7xl font-bold text-white leading-tight mb-4 md:mb-6"
           >
             <span className="text-[#3C1A0E] font-semibold">Cakes Made</span>
@@ -50,9 +53,9 @@ export default function Hero() {
 
           {/* Description */}
           <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
             className="hidden md:block font-body text-black text-base md:text-lg max-w-md leading-relaxed mb-8"
           >
             Crafted with the finest ingredients to make your every celebration
@@ -61,9 +64,9 @@ export default function Hero() {
 
           {/* CTA Buttons */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
             className="flex flex-col sm:flex-row gap-4 items-start"
           >
             <a
